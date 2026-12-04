@@ -4,6 +4,7 @@ import { createClient, type Session } from "@supabase/supabase-js";
 import { useEffect, useState, type FormEvent } from "react";
 import { strings } from "./strings";
 import { Lessons } from "./lessons";
+import { StudyRooms } from "./study/study-rooms";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -85,6 +86,7 @@ export function Workspace() {
     <header className="navigation"><div className="nav-inner">
       <a className="brand" href="/"><span className="mark" aria-hidden="true">Q</span> equra</a>
       <div className="nav-actions">
+        <a href="#study">{t.study}</a>
         <a href="#account">{t.account}</a>
         <button aria-label={t.language + " / Language"} onClick={() => {
           const next = language === "en" ? "tr" : "en";
@@ -99,6 +101,7 @@ export function Workspace() {
         <h1>{t.title}</h1>
         <p>{t.intro}</p>
       </section>
+      <StudyRooms language={language} />
       <div className="grid">
         <section className="card wallet" aria-labelledby="wallet-title">
           <div className="section-head"><h2 id="wallet-title">{t.wallet}</h2><span>{t.test}</span></div>

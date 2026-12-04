@@ -50,3 +50,17 @@ button:disabled, input:disabled { cursor: default; opacity: .65; }
 .lesson-actions { display: flex; flex-wrap: wrap; margin-top: 10px; gap: 8px; }
 .brief-text, .brief-messages { white-space: pre-wrap; }
 .brief-messages { padding-inline-start: 20px; }
+
+.study-rooms { margin-top: 20px; }
+.study-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; list-style: none; padding: 0; margin-bottom: 0; }
+.study-grid > li { padding: 18px; border: 1px solid #dce4f1; border-radius: 14px; background: #f5f7fd; }
+.study-grid h3 { margin: 0; }
+.study-state { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; min-height: 55px; gap: 8px; font-weight: 650; }
+.study-clock { font-size: 24px; font-variant-numeric: tabular-nums; }
+.study-active { display: inline-block; margin-inline-start: 8px; font-size: 14px; }
+@media (max-width: 760px) { .study-grid { grid-template-columns: 1fr; } }
+@media (max-width: 430px) { .nav-actions { gap: 8px; font-size: 14px; } }
+.lofi { display: flex; align-items: end; flex-wrap: wrap; gap: 16px; margin-top: 20px; }
+.lofi label { display: grid; gap: 6px; }
+.lofi select { font: inherit; padding: 8px; border: 1px solid #bac7db; border-radius: 8px; }
+.lofi audio { max-width: 100%; }

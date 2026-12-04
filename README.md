@@ -40,3 +40,9 @@ select equra_private.append_test_credit(
 Ders süresi tamamlanınca öğrenci ödemeyi serbest bırakır. Net test tutarı eğitmen cüzdanına eklenir. Beta testinde komisyon oranı sıfırdır. Ödeme sonrası iki taraf birer kez puan verebilir. Karşı tarafın puanı iki puan da girildiğinde veya yedi gün dolduğunda görünür. Beta puan süresi uygulama varsayımıdır. Liste ve sohbet değişiklikleri yenileme düğmesiyle gelir.
 
 Bu akış test EQ kullanır ve gerçek para tahsil etmez. Sağlayıcı seçimi, kart yüklemesi, banka ödemesi, Didit, öğrenci/eğitmen profil puanı, ders görüşmesi ve itiraz süreci henüz bağlanmadı.
+
+## Çalışma odaları
+
+Ana sayfadaki çalışma odaları hesabı olmayan ziyaretçilere de açıktır. 15/45 ve 30/90 Pomodoro odalarının sayaçları ortak UTC başlangıcına göre ilerler. Tarayıcı düzenli olarak `/api/study-clock` uç noktasından saat farkını hesaplar. Serbest çalışma odası sayaç kullanmaz.
+
+İki özgün lo-fi döngüsü yerel dosya olarak sunulur. Kullanıcı bir parça veya saate göre sırayla çalan oda yayınını seçebilir. Dosyalar `python scripts/generate-lofi.py` ile yeniden üretilebilir. Oda seçimi bu aşamada kullanıcı arayüzünde tutulur. Katılımcı listesi, yazılı sohbet, mola sesi ve isteğe bağlı kamera için ortak oda bağlantısı henüz yoktur.
