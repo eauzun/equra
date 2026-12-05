@@ -4,6 +4,7 @@ import { createClient, type Session } from "@supabase/supabase-js";
 import { useEffect, useState, type FormEvent } from "react";
 import { strings } from "./strings";
 import { Lessons } from "./lessons";
+import { ContentMarket } from "./content-market";
 import { StudyRooms } from "./study/study-rooms";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -87,6 +88,7 @@ export function Workspace() {
       <a className="brand" href="/"><span className="mark" aria-hidden="true">Q</span> equra</a>
       <div className="nav-actions">
         <a href="#study">{t.study}</a>
+        {supabase && <a href="#market">{t.market}</a>}
         <a href="#account">{t.account}</a>
         <button aria-label={t.language + " / Language"} onClick={() => {
           const next = language === "en" ? "tr" : "en";
@@ -149,6 +151,8 @@ export function Workspace() {
           </section>
         </div>
       </div>
+      {supabase && <ContentMarket key={session?.user.id ?? "visitor"} client={supabase} session={session}
+        language={language} onWalletChange={() => setRevision(n => n + 1)} />}
       {session && supabase && <Lessons key={session.user.id} client={supabase} userId={session.user.id}
         language={language} accessToken={session.access_token} onWalletChange={() => setRevision(n => n + 1)} />}
     </main>

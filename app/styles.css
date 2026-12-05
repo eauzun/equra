@@ -68,3 +68,8 @@ button:disabled, input:disabled { cursor: default; opacity: .65; }
 .lesson-media { border-top: 1px solid #dce4f1; margin-top: 14px; padding-top: 14px; }
 .lesson-video { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 8px; }
 .lesson-video video { width: 100%; border-radius: 10px; background: #1d2638; }
+
+.market-controls { align-items: end; }
+.market-controls label { display: grid; gap: 4px; }
+.content-preview { display: grid; gap: 8px; margin-top: 12px; }
+.content-preview video { max-width: 100%; }

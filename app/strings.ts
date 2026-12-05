@@ -1,6 +1,6 @@
 export const strings = {
   en: {
-    language: "Language", opposite: "TR", beta: "Private beta", account: "Account", study: "Study rooms",
+    language: "Language", opposite: "TR", beta: "Private beta", account: "Account", study: "Study rooms", market: "Marketplace",
     title: "Teach what you know. Learn what you love.",
     intro: "Trade skills with other learners using Quil, Equra’s learning credit.",
     wallet: "Quil wallet", balance: "Total balance", empty: "Sign in to see your balance.",
@@ -15,7 +15,7 @@ export const strings = {
     positive: "Credit", negative: "Debit"
   },
   tr: {
-    language: "Dil", opposite: "EN", beta: "Kapalı beta", account: "Hesap", study: "Çalışma odaları",
+    language: "Dil", opposite: "EN", beta: "Kapalı beta", account: "Hesap", study: "Çalışma odaları", market: "İçerik pazarı",
     title: "Bildiklerini öğret. Merak ettiklerini öğren.",
     intro: "Equra’nın öğrenme birimi Quil ile akranlarından ders al, kendi becerilerini paylaş.",
     wallet: "Quil cüzdanı", balance: "Toplam bakiye", empty: "Bakiyeni görmek için giriş yap.",

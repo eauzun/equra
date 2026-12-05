@@ -52,3 +52,9 @@ Ana sayfadaki çalışma odaları hesabı olmayan ziyaretçilere de açıktır. 
 Sunucu ayarlarına `LIVEKIT_URL`, `LIVEKIT_API_KEY` ve `LIVEKIT_API_SECRET` eklenir. LiveKit anahtarı ve gizli anahtar tarayıcı değişkeni olarak tanımlanmaz. Uygulama hesabında sunucunun yönettiği `app_metadata.equra_lesson_media` izni, yaş ve iletişim izinleri akışı tamamlanana kadar kontrollü test hesaplarına atanabilir.
 
 Emaneti alınmış dersin katılımcıları başlangıçtan en fazla beş dakika önce kendi ders odasına girebilir. Mikrofon, kamera ve ekran paylaşımı kullanıcı tarafından açılır. Kamera 720p yakalama hedefiyle başlar. Adaptive Stream, Dynacast, simulcast ve konuşma için mono DTX etkin. Çalışma odaları bu bağlantıyı kullanmaz. Tarayıcı ders sonunda bağlantıyı kapatır. Açılmış bir bağlantının süre sonunda veya erişim geri alındığında sunucudan zorla kesilmesi ayrıca uygulanmalıdır.
+
+## İçerik pazarı
+
+Video eğitim ve cheatsheet ilanları Supabase Storage'daki özel `equra-content` alanını kullanır. Ürün sayfasındaki dosya bağlantısı yalnızca satıcı ve satın alan hesap için üretilir. Satın alma, bakiye tahsisi ve satıcı kazancı aynı işlem içinde tamamlanır. Satın alan her ürün için bir puan verebilir. Katalogda tür, fiyat ve ürün puanı filtreleri vardır.
+
+İçerik alma ve satma izinleri sunucunun yönettiği hesap izinleriyle verilir. KYC ve yaşa bağlı izin akışları tamamlanana kadar yalnızca kontrollü hesaplarda açılır. Bu sürümde dosya limiti 25 MB, ödeme test EQ ile yapılır.
