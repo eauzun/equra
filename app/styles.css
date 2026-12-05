@@ -64,3 +64,7 @@ button:disabled, input:disabled { cursor: default; opacity: .65; }
 .lofi label { display: grid; gap: 6px; }
 .lofi select { font: inherit; padding: 8px; border: 1px solid #bac7db; border-radius: 8px; }
 .lofi audio { max-width: 100%; }
+
+.lesson-media { border-top: 1px solid #dce4f1; margin-top: 14px; padding-top: 14px; }
+.lesson-video { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 8px; }
+.lesson-video video { width: 100%; border-radius: 10px; background: #1d2638; }

@@ -46,3 +46,9 @@ Bu akış test EQ kullanır ve gerçek para tahsil etmez. Sağlayıcı seçimi, 
 Ana sayfadaki çalışma odaları hesabı olmayan ziyaretçilere de açıktır. 15/45 ve 30/90 Pomodoro odalarının sayaçları ortak UTC başlangıcına göre ilerler. Tarayıcı düzenli olarak `/api/study-clock` uç noktasından saat farkını hesaplar. Serbest çalışma odası sayaç kullanmaz.
 
 İki özgün lo-fi döngüsü yerel dosya olarak sunulur. Kullanıcı bir parça veya saate göre sırayla çalan oda yayınını seçebilir. Dosyalar `python scripts/generate-lofi.py` ile yeniden üretilebilir. Oda seçimi bu aşamada kullanıcı arayüzünde tutulur. Katılımcı listesi, yazılı sohbet, mola sesi ve isteğe bağlı kamera için ortak oda bağlantısı henüz yoktur.
+
+## Görüntülü canlı ders
+
+Sunucu ayarlarına `LIVEKIT_URL`, `LIVEKIT_API_KEY` ve `LIVEKIT_API_SECRET` eklenir. LiveKit anahtarı ve gizli anahtar tarayıcı değişkeni olarak tanımlanmaz. Uygulama hesabında sunucunun yönettiği `app_metadata.equra_lesson_media` izni, yaş ve iletişim izinleri akışı tamamlanana kadar kontrollü test hesaplarına atanabilir.
+
+Emaneti alınmış dersin katılımcıları başlangıçtan en fazla beş dakika önce kendi ders odasına girebilir. Mikrofon, kamera ve ekran paylaşımı kullanıcı tarafından açılır. Kamera 720p yakalama hedefiyle başlar. Adaptive Stream, Dynacast, simulcast ve konuşma için mono DTX etkin. Çalışma odaları bu bağlantıyı kullanmaz. Tarayıcı ders sonunda bağlantıyı kapatır. Açılmış bir bağlantının süre sonunda veya erişim geri alındığında sunucudan zorla kesilmesi ayrıca uygulanmalıdır.

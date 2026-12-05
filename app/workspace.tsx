@@ -150,7 +150,7 @@ export function Workspace() {
         </div>
       </div>
       {session && supabase && <Lessons key={session.user.id} client={supabase} userId={session.user.id}
-        language={language} onWalletChange={() => setRevision(n => n + 1)} />}
+        language={language} accessToken={session.access_token} onWalletChange={() => setRevision(n => n + 1)} />}
     </main>
   </>;
 }

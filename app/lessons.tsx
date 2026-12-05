@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { LessonMedia } from "./lesson-media";
 
 const labels = {
   en: {
@@ -37,10 +38,11 @@ function localDate(iso: string) {
   return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 }
 
-export function Lessons({ client, userId, language, onWalletChange }: {
+export function Lessons({ client, userId, language, accessToken, onWalletChange }: {
   client: SupabaseClient;
   userId: string;
   language: keyof typeof labels;
+  accessToken: string;
   onWalletChange: () => void;
 }) {
   const [offers, setOffers] = useState<Offer[]>([]);
@@ -161,6 +163,7 @@ export function Lessons({ client, userId, language, onWalletChange }: {
             <button disabled={busy}>{t.send}</button>
           </form>}
         </div>}
+        {booking.phase === "reserved" && <LessonMedia booking={booking.id} accessToken={accessToken} language={language} />}
         <div className="lesson-actions">
           {booking.phase === "reserved" && student && <button disabled={busy} onClick={() => void action("complete_test_lesson", { booking: booking.id })}>{t.release}</button>}
           {(booking.phase === "brief" || (booking.phase === "reserved" && !student)) && <button disabled={busy} onClick={() => void action("cancel_test_lesson", { booking: booking.id })}>{t.cancel}</button>}
